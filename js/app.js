@@ -218,8 +218,13 @@
     pintar();
   };
   const usd = n => 'U$S ' + n.toLocaleString('es-UY');
+  const desg = $('#cDesg'), cFoto = $('#cFoto');
+  HABS.forEach(hb => { const im = new Image(); im.src = `img/hab-${hb.id}-480.webp`; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.dataset.id = hb.id; cFoto.appendChild(im); });
+  let primeraVez = true;
   function pintar() {
     $$('.hab', cajaH).forEach(b => b.setAttribute('aria-selected', b.dataset.id === st.hab));
+    $$('img', cFoto).forEach(im => { const on = im.dataset.id === st.hab; if (on) im.loading = 'eager'; im.classList.toggle('on', on); });
+    if (primeraVez) { primeraVez = false; requestAnimationFrame(() => { const sel = $('.hab[aria-selected="true"]', cajaH); if (sel && cajaH.scrollWidth > cajaH.clientWidth) cajaH.scrollLeft = sel.offsetLeft - (cajaH.clientWidth - sel.offsetWidth) / 2; }); }
     const h = HABS.find(x => x.id === st.hab);
     $('#calMes').textContent = `${MESES[st.mes.getMonth()]} ${st.mes.getFullYear()}`;
     $('#calPrev').disabled = st.mes <= MIN_MES; $('#calNext').disabled = st.mes >= MAX_MES;
@@ -247,11 +252,12 @@
       let tot = 0, n = 0; const x = new Date(st.ll);
       while (x < st.sa) { tot += TAR[temporada(x)][h.tipo]; n++; x.setDate(x.getDate() + 1); }
       const q = kit && kit.estadias ? kit.estadias.cotizar(h.id, iso(st.ll), iso(st.sa)) : null;
-      if (q && q.total != null) { tot = q.total; n = q.noches; }
-      const prom = Math.round(tot / n);
+      let precios = [];
+      if (q && q.total != null) { tot = q.total; n = q.noches; precios = q.detalle.map(d => d.precio); }
+      else { const y = new Date(st.ll); while (y < st.sa) { precios.push(TAR[temporada(y)][h.tipo]); y.setDate(y.getDate() + 1); } }
+      const grupos = []; precios.forEach(pr => { const g = grupos.find(x => x.p === pr); g ? g.n++ : grupos.push({ p: pr, n: 1 }); });
+      desg.innerHTML = grupos.map(g => `<div><dt>${g.n} ${g.n === 1 ? 'noche' : 'noches'} × ${usd(g.p)}</dt><dd>${usd(g.n * g.p)}</dd></div>`).join('');
       $('#cFechas').textContent = `${corta(st.ll)} → ${corta(st.sa)}`;
-      $('#cNochesT').textContent = `${n} ${n === 1 ? 'noche' : 'noches'} × ${usd(prom)}`;
-      $('#cNoches').textContent = usd(tot);
       $('#cTotal').textContent = usd(tot);
       const msg = `¡Hola Casa Bikini! Quería pedir la habitación ${h.nom} (${h.det.toLowerCase()}) del ${corta(st.ll)} al ${corta(st.sa)} ${st.sa.getFullYear()} (${n} ${n === 1 ? 'noche' : 'noches'}, ${usd(tot)} según la web). ¿Está disponible?`;
       wa.href = 'https://wa.me/59891712126?text=' + encodeURIComponent(msg); wa.target = '_blank'; wa.rel = 'noopener';
@@ -259,7 +265,7 @@
       wa.classList.remove('is-off'); wa.removeAttribute('aria-disabled');
     } else {
       $('#cFechas').textContent = st.ll ? `Llegás el ${corta(st.ll)}. Ahora tocá el día que te vas.` : 'Tocá el día que llegás y el día que te vas.';
-      $('#cNochesT').textContent = 'Noches'; $('#cNoches').textContent = '—'; $('#cTotal').textContent = '—';
+      desg.innerHTML = '<div><dt>Noches</dt><dd>—</dd></div>'; $('#cTotal').textContent = '—';
       wa.href = '#noches'; wa.removeAttribute('target'); wa.classList.add('is-off'); wa.setAttribute('aria-disabled', 'true');
     }
   }

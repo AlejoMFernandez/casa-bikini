@@ -216,14 +216,14 @@
     "diasAdelante": 200,
     "checkin": [
       "15:00",
-      "22:00"
+      "23:30"
     ],
     "checkout": "11:00",
     "demoOcupacion": true
   },
   "textos": {
     "estWA": "¡Hola Casa Bikini! Quiero reservar directo: {habitacion} del {llegada} al {salida} ({noches} noches, {huespedes} huéspedes). Soy {nombre}. Código {codigo}.",
-    "comentario": "Comentario (si viene tu perro, hora de llegada…)",
+    "comentario": "Comentario (si viene tu perro, alguna consulta…)",
     "estPedida": "¡Pedido enviado!",
     "estPedidaSub": "Pedido {codigo}: {habitacion}, {llegada} → {salida}. Casa Bikini te responde por WhatsApp con la confirmación."
   }

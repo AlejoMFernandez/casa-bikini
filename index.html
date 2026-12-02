@@ -26,10 +26,12 @@
   var q=new URLSearchParams(location.search);d.dataset.hero='a';
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&q.get('intro')!=='0')d.classList.add('con-intro');})();
 </script>
+<link rel="preload" as="image" href="img/pileta-12-800.webp" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/pileta-34-1080.webp" media="(min-width: 768px)" fetchpriority="high">
 <link rel="preload" href="fonts/baumans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="kit/kit.css?v=1" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/estilo.css?v=1">
+<link rel="stylesheet" href="css/estilo.css?v=2">
 </head>
 <body>
 
@@ -155,15 +157,16 @@
     </div>
     <div class="t-cuenta" id="cuenta">
       <p class="t-rot">La cuenta</p>
+      <div class="c-foto" id="cFoto" aria-hidden="true"></div>
       <p class="c-hab" id="cHab">N8 · Doble</p>
       <p class="c-fechas" id="cFechas">Tocá el día que llegás.</p>
       <dl class="c-lineas">
-        <div><dt id="cNochesT">Noches</dt><dd id="cNoches">—</dd></div>
+        <div class="c-desg" id="cDesg"><div><dt>Noches</dt><dd>—</dd></div></div>
         <div><dt>Desayuno continental</dt><dd>incluido</dd></div>
         <div class="c-total"><dt>Total</dt><dd id="cTotal">—</dd></div>
       </dl>
       <a class="btn-placa btn-wa is-off" id="cWa" href="#noches" aria-disabled="true"><svg aria-hidden="true"><use href="#flor"/></svg><span>Pedir estas noches</span></a>
-      <p class="c-nota">Check-in 15:00 hs · check-out 11:00 hs. Se confirma por WhatsApp: todavía no pagás nada, la casa te responde y coordinan el pago.</p>
+      <p class="c-nota">Check-in desde las 15:00 hs y check-out hasta las 11:00 hs. Se confirma por WhatsApp: todavía no pagás nada, la casa te responde y coordinan el pago.</p>
       <p class="c-demo">Tarifas de ejemplo</p>
     </div>
   </div>
@@ -179,6 +182,6 @@
 
 <a class="flota" id="flota" href="#noches"><svg aria-hidden="true"><use href="#flor"/></svg><span>Tus noches</span></a>
 
-<script src="js/app.js?v=1" defer></script>
+<script src="js/app.js?v=2" defer></script>
 </body>
 </html>
