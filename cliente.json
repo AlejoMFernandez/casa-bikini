@@ -1,0 +1,230 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AlejoMFernandez/kit-demos/main/docs/cliente.schema.json",
+  "id": "casa-bikini",
+  "nombre": "Casa Bikini",
+  "pais": "UY",
+  "idioma": "es",
+  "modo": "demo",
+  "whatsapp": "59891712126",
+  "instagram": "casa_bikini",
+  "prefijoPedido": "CB",
+  "supabase": {
+    "url": "",
+    "anonKey": ""
+  },
+  "marca": {
+    "logo": "img/logo.png",
+    "logoPanel": "img/logo-claro.png",
+    "logoClaro": "img/logo-claro.png",
+    "favicon": "img/favicon.png",
+    "isotipo": "",
+    "colores": {
+      "fondo": "#F4F0E8",
+      "superficie": "#FFFFFF",
+      "texto": "#24211E",
+      "primario": "#93432A",
+      "acento": "#C27C3E",
+      "borde": "#D9CFBF"
+    },
+    "fuentes": {
+      "titulos": "'Baumans', system-ui, sans-serif",
+      "texto": "'Figtree', system-ui, sans-serif",
+      "googleFonts": ""
+    },
+    "estilo": {
+      "forma": "redondeada",
+      "sombra": "suave",
+      "borde": "1px",
+      "mayusculas": false
+    }
+  },
+  "modulos": {
+    "carta": false,
+    "carrito": false,
+    "reservas": false,
+    "estadias": true,
+    "admin": true
+  },
+  "horarios": {
+    "lun": [
+      [
+        "00:00",
+        "23:30"
+      ]
+    ],
+    "mar": [
+      [
+        "00:00",
+        "23:30"
+      ]
+    ],
+    "mie": [
+      [
+        "00:00",
+        "23:30"
+      ]
+    ],
+    "jue": [
+      [
+        "00:00",
+        "23:30"
+      ]
+    ],
+    "vie": [
+      [
+        "00:00",
+        "23:30"
+      ]
+    ],
+    "sab": [
+      [
+        "00:00",
+        "23:30"
+      ]
+    ],
+    "dom": [
+      [
+        "00:00",
+        "23:30"
+      ]
+    ]
+  },
+  "estadias": {
+    "habitaciones": [
+      {
+        "id": "n3",
+        "nombre": "N3 · Doble",
+        "descripcion": "Deck de madera privado al jardín",
+        "capacidad": 2,
+        "foto": "img/hab-n3-480.webp"
+      },
+      {
+        "id": "n4",
+        "nombre": "N4 · Doble",
+        "descripcion": "Vista al jardín",
+        "capacidad": 2,
+        "foto": "img/hab-n4-480.webp"
+      },
+      {
+        "id": "n5",
+        "nombre": "N5 · Doble",
+        "descripcion": "Vista al jardín principal",
+        "capacidad": 2,
+        "foto": "img/hab-n5-480.webp"
+      },
+      {
+        "id": "n6",
+        "nombre": "N6 · Deluxe",
+        "descripcion": "Balcón privado al jardín y bañera de hidromasaje",
+        "capacidad": 2,
+        "foto": "img/hab-n6-480.webp"
+      },
+      {
+        "id": "n7",
+        "nombre": "N7 · Doble",
+        "descripcion": "Balcón privado al bosque",
+        "capacidad": 2,
+        "foto": "img/hab-n7-480.webp"
+      },
+      {
+        "id": "n8",
+        "nombre": "N8 · Doble",
+        "descripcion": "Vista a la pileta y balcón privado al bosque",
+        "capacidad": 2,
+        "foto": "img/hab-n8-480.webp"
+      },
+      {
+        "id": "n9",
+        "nombre": "N9 · Doble",
+        "descripcion": "Vista a la pileta",
+        "capacidad": 2,
+        "foto": "img/hab-n9-480.webp"
+      },
+      {
+        "id": "n10",
+        "nombre": "N10 · Doble con cuarto aparte",
+        "descripcion": "Habitación separada y vista al bosque",
+        "capacidad": 2,
+        "foto": "img/hab-n10-480.webp"
+      }
+    ],
+    "tarifas": {
+      "base": {
+        "n3": 120,
+        "n4": 120,
+        "n5": 120,
+        "n6": 180,
+        "n7": 120,
+        "n8": 120,
+        "n9": 120,
+        "n10": 150
+      },
+      "temporadas": [
+        {
+          "id": "previa",
+          "nombre": "Previa de fiestas",
+          "desde": "12-15",
+          "hasta": "12-25",
+          "precios": {
+            "n3": 160,
+            "n4": 160,
+            "n5": 160,
+            "n6": 230,
+            "n7": 160,
+            "n8": 160,
+            "n9": 160,
+            "n10": 200
+          }
+        },
+        {
+          "id": "alta",
+          "nombre": "Fin de año y enero",
+          "desde": "12-26",
+          "hasta": "01-15",
+          "precios": {
+            "n3": 210,
+            "n4": 210,
+            "n5": 210,
+            "n6": 290,
+            "n7": 210,
+            "n8": 210,
+            "n9": 210,
+            "n10": 260
+          }
+        },
+        {
+          "id": "verano",
+          "nombre": "Verano",
+          "desde": "01-16",
+          "hasta": "02-28",
+          "precios": {
+            "n3": 160,
+            "n4": 160,
+            "n5": 160,
+            "n6": 230,
+            "n7": 160,
+            "n8": 160,
+            "n9": 160,
+            "n10": 200
+          }
+        }
+      ]
+    },
+    "sena": 0,
+    "minNoches": 1,
+    "maxNoches": 30,
+    "diasAdelante": 200,
+    "checkin": [
+      "15:00",
+      "22:00"
+    ],
+    "checkout": "11:00",
+    "demoOcupacion": true
+  },
+  "textos": {
+    "estWA": "¡Hola Casa Bikini! Quiero reservar directo: {habitacion} del {llegada} al {salida} ({noches} noches, {huespedes} huéspedes). Soy {nombre}. Código {codigo}.",
+    "comentario": "Comentario (si viene tu perro, hora de llegada…)",
+    "estPedida": "¡Pedido enviado!",
+    "estPedidaSub": "Pedido {codigo}: {habitacion}, {llegada} → {salida}. Casa Bikini te responde por WhatsApp con la confirmación."
+  }
+}
