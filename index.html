@@ -31,7 +31,7 @@
 <link rel="preload" href="fonts/baumans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="kit/kit.css?v=1" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/estilo.css?v=2">
+<link rel="stylesheet" href="css/estilo.css?v=3">
 </head>
 <body>
 
@@ -100,39 +100,6 @@
   </div>
 </section>
 
-<!-- WOW · cinco minutos a Playa Bikini -->
-<section class="camino" id="camino" aria-labelledby="camino-t">
-  <header class="sec-cab brisa-in">
-    <p class="kicker">Manantiales · Uruguay</p>
-    <h2 id="camino-t">del cuarto a playa bikini</h2>
-    <p class="sec-sub">Cinco minutos de caminata. Arrastrá la flor o tocá una parada.</p>
-  </header>
-  <div class="escena brisa-in" id="escena">
-    <article class="placa-wow" id="placaW" aria-live="polite">
-      <div class="pw-foto" id="pwFoto"></div>
-      <div class="pw-txt">
-        <p class="pw-min" id="pwMin">min 0 · tu cuarto</p>
-        <h3 id="pwTit">te despertás sin alarma</h3>
-        <p class="pw-desc" id="pwDesc"></p>
-        <p class="pw-dato" id="pwDato"></p>
-      </div>
-    </article>
-    <div class="poste" id="poste" aria-hidden="true"></div>
-    <div class="senda" id="senda">
-      <span class="senda-casa" aria-hidden="true">casa</span>
-      <div class="senda-pista" id="pista">
-        <div class="senda-linea" aria-hidden="true"></div>
-        <div class="huellas" id="huellas" aria-hidden="true"></div>
-        <div id="paradas"></div>
-        <div class="token" id="token" role="slider" tabindex="0" aria-label="Parada del camino" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
-          <svg aria-hidden="true"><use href="#flor"/></svg>
-        </div>
-      </div>
-      <div class="senda-mar" aria-hidden="true"><span>mar</span></div>
-    </div>
-  </div>
-</section>
-
 <!-- LA CUENTA · tus noches -->
 <section class="noches" id="noches" aria-labelledby="noches-t">
   <header class="sec-cab brisa-in">
@@ -171,6 +138,39 @@
     </div>
   </div>
 </section>
+<!-- WOW · cinco minutos a Playa Bikini -->
+<section class="camino" id="camino" aria-labelledby="camino-t">
+  <header class="sec-cab brisa-in">
+    <p class="kicker">Manantiales · Uruguay</p>
+    <h2 id="camino-t">del cuarto a playa bikini</h2>
+    <p class="sec-sub">Cinco minutos de caminata. Arrastrá la flor o tocá una parada.</p>
+  </header>
+  <div class="escena brisa-in" id="escena">
+    <article class="placa-wow" id="placaW" aria-live="polite">
+      <div class="pw-foto" id="pwFoto"></div>
+      <div class="pw-txt">
+        <p class="pw-min" id="pwMin">min 0 · tu cuarto</p>
+        <h3 id="pwTit">te despertás sin alarma</h3>
+        <p class="pw-desc" id="pwDesc"></p>
+        <p class="pw-dato" id="pwDato"></p>
+      </div>
+    </article>
+    <div class="poste" id="poste" aria-hidden="true"></div>
+    <div class="senda" id="senda">
+      <span class="senda-casa" aria-hidden="true">casa</span>
+      <div class="senda-pista" id="pista">
+        <div class="senda-linea" aria-hidden="true"></div>
+        <div class="huellas" id="huellas" aria-hidden="true"></div>
+        <div id="paradas"></div>
+        <div class="token" id="token" role="slider" tabindex="0" aria-label="Parada del camino" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+          <svg aria-hidden="true"><use href="#flor"/></svg>
+        </div>
+      </div>
+      <div class="senda-mar" aria-hidden="true"><span>mar</span></div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="pie">
@@ -182,6 +182,6 @@
 
 <a class="flota" id="flota" href="#noches"><svg aria-hidden="true"><use href="#flor"/></svg><span>Tus noches</span></a>
 
-<script src="js/app.js?v=2" defer></script>
+<script src="js/app.js?v=3" defer></script>
 </body>
 </html>
