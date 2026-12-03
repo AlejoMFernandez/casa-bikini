@@ -70,15 +70,16 @@
   /* ---------- marca fija + flotante ---------- */
   const heroAct = () => $(`.hero-${html.dataset.hero}`);
   const marca = $('.marca-fija'), flota = $('#flota'), noches = $('#noches');
-  let nochesVis = false, caminoVis = false;
+  let nochesVis = false, caminoVis = false, habsVis = false;
   new IntersectionObserver(es => es.forEach(e => { nochesVis = e.isIntersecting; actFijos(); }), { threshold: .05 }).observe(noches);
   new IntersectionObserver(es => es.forEach(e => { caminoVis = e.isIntersecting; actFijos(); }), { threshold: 0 }).observe($('#escena'));
+  new IntersectionObserver(es => es.forEach(e => { habsVis = e.isIntersecting; actFijos(); }), { threshold: 0 }).observe($('#hcards'));
   let ultY = scrollY;
   const actFijos = () => {
     const pasado = heroAct().getBoundingClientRect().bottom < 80;
     marca.classList.toggle('ver', pasado);
     const y = scrollY; marca.classList.toggle('baja', y > ultY + 4 && y > 200); if (Math.abs(y - ultY) > 4) ultY = y;
-    flota.classList.toggle('ver', pasado && !nochesVis && !caminoVis);
+    flota.classList.toggle('ver', pasado && !nochesVis && !caminoVis && !habsVis);
   };
   addEventListener('scroll', () => requestAnimationFrame(actFijos), { passive: true });
 
@@ -277,6 +278,76 @@
     if (kit && kit.estadias) kit.estadias.abrir({ habitacion: st.hab, llegada: wa.dataset.ll, salida: wa.dataset.sa });
     else window.open(wa.href, '_blank', 'noopener');
   });
+
+  /* ---------- LAS HABITACIONES (tarjetas + visor) ---------- */
+  const FOTOS = {"n3": ["img/hab/n3-1.webp"], "n4": ["img/hab/n4-2.webp", "img/hab/n4-1.webp", "img/hab/n4-3.webp", "img/hab/n4-4.webp", "img/hab/n4-5.webp", "img/hab/n4-6.webp", "img/hab/n4-7.webp"], "n5": ["img/hab/n5-3.webp", "img/hab/n5-1.webp", "img/hab/n5-2.webp", "img/hab/n5-4.webp", "img/hab/n5-5.webp", "img/hab/n5-6.webp", "img/hab/n5-7.webp"], "n6": ["img/hab/n6-1.webp", "img/hab/n6-2.webp"], "n7": ["img/hab/n7-1.webp", "img/hab/n7-2.webp", "img/hab/n7-3.webp", "img/hab/n7-4.webp", "img/hab/n7-5.webp"], "n8": ["img/hab/n8-1.webp", "img/hab/n8-2.webp", "img/hab/n8-3.webp", "img/hab/n8-4.webp", "img/hab/n8-5.webp"], "n9": ["img/hab/n9-1.webp", "img/hab/n9-2.webp", "img/hab/n9-3.webp", "img/hab/n9-4.webp", "img/hab/n9-5.webp", "img/hab/n9-6.webp", "img/hab/n9-7.webp"], "n10": ["img/hab/n10-1.webp", "img/hab/n10-2.webp", "img/hab/n10-3.webp", "img/hab/n10-4.webp", "img/hab/n10-5.webp", "img/hab/n10-6.webp", "img/hab/n10-7.webp"]};
+  const CHIPS = { n3: ['Deck privado', 'Al jardín'], n4: [], n5: [], n6: ['Deluxe', 'Hidromasaje', 'Balcón'], n7: ['Balcón privado', 'Al bosque'], n8: ['Vista a la pileta', 'Balcón al bosque'], n9: ['Vista a la pileta'], n10: ['Cuarto aparte', 'Al bosque'] };
+  const cajaC = $('#hcards');
+  HABS.forEach(h => {
+    const fs = FOTOS[h.id] || [];
+    const art = document.createElement('article');
+    art.className = 'hcard brisa-in'; art.id = 'hab-' + h.id;
+    art.innerHTML = `<div class="hc-fotos"><div class="hc-pista" tabindex="0" aria-label="Fotos de ${h.nom}">${fs.map((f, i) => `<img src="${f}" alt="${h.nom}, foto ${i + 1}" width="640" height="800" loading="lazy" decoding="async" draggable="false">`).join('')}</div>${fs.length > 1 ? `<span class="hc-cont">1 / ${fs.length}</span><div class="hc-puntos">${fs.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div><button class="hc-nav hc-prev" type="button" aria-label="Foto anterior">‹</button><button class="hc-nav hc-next" type="button" aria-label="Foto siguiente">›</button>` : ''}</div>
+      <div class="hc-txt"><h3>${h.nom}</h3><p>${h.det}.</p><div class="hc-chips">${(CHIPS[h.id] || []).filter(c => !h.det.toLowerCase().includes(c.toLowerCase())).map(c => `<span>${c}</span>`).join('')}</div></div>
+      <div class="hc-acc"><a class="btn-placa" href="#noches" data-fechas="${h.id}"><svg aria-hidden="true"><use href="#flor"/></svg><span>Ver fechas</span></a>${fs.length > 1 ? `<button class="link-brisa" type="button" data-visor="${h.id}" style="background-color:transparent;border:0;padding:0 2px;cursor:pointer">Ver las ${fs.length} fotos</button>` : ''}</div>`;
+    cajaC.appendChild(art); io.observe(art);
+    const caja = $('.hc-fotos', art), pista = $('.hc-pista', art), imgs = $$('img', pista);
+    listaImg(imgs[0], () => caja.classList.add('cargo'));
+    const idx = () => Math.round(pista.scrollLeft / pista.clientWidth);
+    const ir = i => pista.scrollTo({ left: Math.max(0, Math.min(fs.length - 1, i)) * pista.clientWidth, behavior: 'smooth' });
+    pista.addEventListener('scroll', () => requestAnimationFrame(() => {
+      const i = idx(); const c = $('.hc-cont', art); if (c) c.textContent = `${i + 1} / ${fs.length}`;
+      $$('.hc-puntos i', art).forEach((d, k) => d.classList.toggle('on', k === i));
+      if (imgs[i + 1]) imgs[i + 1].loading = 'eager';
+    }), { passive: true });
+    $('.hc-prev', art)?.addEventListener('click', () => ir(idx() - 1));
+    $('.hc-next', art)?.addEventListener('click', () => ir(idx() + 1));
+    // arrastre con el mouse (en el celu el deslizamiento es nativo)
+    let d = null;
+    pista.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; d = { x: e.clientX, s: pista.scrollLeft, mov: false }; pista.setPointerCapture(e.pointerId); });
+    pista.addEventListener('pointermove', e => { if (!d) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 4) { d.mov = true; pista.classList.add('arr'); } pista.scrollLeft = d.s - dx; });
+    const fin = e => { if (!d) return; const mov = d.mov, dx = e.clientX - d.x; d = null; pista.classList.remove('arr');
+      if (mov) { const base = Math.round((pista.scrollLeft + dx) / pista.clientWidth); ir(dx < -40 ? base + 1 : dx > 40 ? base - 1 : base); } else abrirVisor(h.id, idx()); };
+    pista.addEventListener('pointerup', fin); pista.addEventListener('pointercancel', () => { d = null; pista.classList.remove('arr'); });
+    pista.addEventListener('click', e => { if (e.pointerType === 'mouse') return; abrirVisor(h.id, idx()); });
+    pista.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { ir(idx() + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { ir(idx() - 1); e.preventDefault(); } if (e.key === 'Enter') abrirVisor(h.id, idx()); });
+  });
+  // "Ver fechas": elige la habitación en la reserva y sube
+  const elegirYSubir = id => { st.hab = id; if (st.ll && st.sa && choca(st.ll, st.sa)) st.ll = st.sa = null; primeraVez = true; pintar(); cerrarVisor(); $('#noches').scrollIntoView({ behavior: 'smooth' }); };
+  document.addEventListener('click', e => {
+    const f = e.target.closest('[data-fechas]'); if (f) { e.preventDefault(); elegirYSubir(f.dataset.fechas); return; }
+    const v = e.target.closest('[data-visor]'); if (v) abrirVisor(v.dataset.visor, 0);
+  });
+  // desde la reserva: ir al detalle de la habitación elegida
+  $('#cVer').addEventListener('click', e => {
+    e.preventDefault(); const card = $('#hab-' + st.hab); if (!card) return;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.remove('marca'); void card.offsetWidth; card.classList.add('marca'); setTimeout(() => card.classList.remove('marca'), 2200);
+  });
+  // visor
+  const visor = $('#visor'), vPista = $('#visPista');
+  let vHab = null, scrollGuardado = 0, ultimoFoco = null;
+  function abrirVisor(id, i) {
+    const h = HABS.find(x => x.id === id); vHab = id; ultimoFoco = document.activeElement;
+    $('#visTit').textContent = h.nom;
+    vPista.innerHTML = FOTOS[id].map((f, k) => `<figure><img src="${f}" alt="${h.nom}, foto ${k + 1}" width="640" height="800" decoding="async"></figure>`).join('');
+    $('#visFechas').dataset.fechas = id;
+    scrollGuardado = scrollY; document.body.style.cssText = `position:fixed;top:-${scrollGuardado}px;left:0;right:0;overflow:hidden`;
+    visor.hidden = false; flota.classList.remove('ver');
+    requestAnimationFrame(() => { vPista.scrollLeft = i * vPista.clientWidth; contV(); $('#visX').focus(); });
+  }
+  function cerrarVisor() {
+    if (visor.hidden) return; visor.hidden = true; document.body.style.cssText = ''; scrollTo(0, scrollGuardado); vPista.innerHTML = ''; ultimoFoco?.focus?.({ preventScroll: true });
+  }
+  const vIdx = () => Math.round(vPista.scrollLeft / vPista.clientWidth);
+  const contV = () => { if (vHab) $('#visCont').textContent = `${vIdx() + 1} / ${FOTOS[vHab].length}`; };
+  vPista.addEventListener('scroll', () => requestAnimationFrame(contV), { passive: true });
+  const vIr = k => vPista.scrollTo({ left: Math.max(0, Math.min(FOTOS[vHab].length - 1, k)) * vPista.clientWidth, behavior: 'smooth' });
+  $('#visPrev').addEventListener('click', () => vIr(vIdx() - 1));
+  $('#visNext').addEventListener('click', () => vIr(vIdx() + 1));
+  $('#visX').addEventListener('click', cerrarVisor);
+  visor.addEventListener('click', e => { if (e.target === visor || e.target.tagName === 'FIGURE') cerrarVisor(); });
+  addEventListener('keydown', e => { if (visor.hidden) return; if (e.key === 'Escape') cerrarVisor(); if (e.key === 'ArrowRight') vIr(vIdx() + 1); if (e.key === 'ArrowLeft') vIr(vIdx() - 1); });
   $('#calPrev').addEventListener('click', () => { st.mes = new Date(st.mes.getFullYear(), st.mes.getMonth() - 1, 1); pintar(); });
   $('#calNext').addEventListener('click', () => { st.mes = new Date(st.mes.getFullYear(), st.mes.getMonth() + 1, 1); pintar(); });
   pintar();
