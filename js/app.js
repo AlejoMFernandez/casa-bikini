@@ -333,20 +333,35 @@
     vPista.innerHTML = FOTOS[id].map((f, k) => `<figure><img src="${f}" alt="${h.nom}, foto ${k + 1}" width="640" height="800" decoding="async"></figure>`).join('');
     $('#visFechas').dataset.fechas = id;
     scrollGuardado = scrollY; document.body.style.cssText = `position:fixed;top:-${scrollGuardado}px;left:0;right:0;overflow:hidden`;
-    visor.hidden = false; flota.classList.remove('ver');
+    visor.hidden = false; flota.classList.remove('ver'); $('#visAyuda').style.opacity = 1;
     requestAnimationFrame(() => { vPista.scrollLeft = i * vPista.clientWidth; contV(); $('#visX').focus(); });
   }
   function cerrarVisor() {
-    if (visor.hidden) return; visor.hidden = true; document.body.style.cssText = ''; scrollTo(0, scrollGuardado); vPista.innerHTML = ''; ultimoFoco?.focus?.({ preventScroll: true });
+    if (visor.hidden) return; sacarZoom(); visor.hidden = true; document.body.style.cssText = ''; scrollTo(0, scrollGuardado); vPista.innerHTML = ''; ultimoFoco?.focus?.({ preventScroll: true });
   }
   const vIdx = () => Math.round(vPista.scrollLeft / vPista.clientWidth);
   const contV = () => { if (vHab) $('#visCont').textContent = `${vIdx() + 1} / ${FOTOS[vHab].length}`; };
   vPista.addEventListener('scroll', () => requestAnimationFrame(contV), { passive: true });
-  const vIr = k => vPista.scrollTo({ left: Math.max(0, Math.min(FOTOS[vHab].length - 1, k)) * vPista.clientWidth, behavior: 'smooth' });
+  const vIr = k => { sacarZoom(); vPista.scrollTo({ left: Math.max(0, Math.min(FOTOS[vHab].length - 1, k)) * vPista.clientWidth, behavior: 'smooth' }); };
   $('#visPrev').addEventListener('click', () => vIr(vIdx() - 1));
   $('#visNext').addEventListener('click', () => vIr(vIdx() + 1));
   $('#visX').addEventListener('click', cerrarVisor);
   visor.addEventListener('click', e => { if (e.target === visor || e.target.tagName === 'FIGURE') cerrarVisor(); });
+  // zoom opcional: tocar la foto amplía en ese punto; mover el mouse o el dedo recorre la foto; otro toque vuelve
+  const origen = (img, x, y) => { const r = img.getBoundingClientRect(); img.style.transformOrigin = `${Math.max(0, Math.min(100, (x - r.left) / r.width * 100))}% ${Math.max(0, Math.min(100, (y - r.top) / r.height * 100))}%`; };
+  const sacarZoom = () => { $$('img.zoom', vPista).forEach(i => i.classList.remove('zoom')); visor.classList.remove('con-zoom'); };
+  let toque = null;
+  vPista.addEventListener('pointerdown', e => { if (e.target.tagName === 'IMG') toque = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+  vPista.addEventListener('pointerup', e => {
+    const img = e.target; if (img.tagName !== 'IMG' || !toque) return;
+    const mov = Math.hypot(e.clientX - toque.x, e.clientY - toque.y); toque = null;
+    if (mov > 10) return; // fue un deslizamiento, no un toque
+    if (img.classList.contains('zoom')) { sacarZoom(); return; }
+    origen(img, e.clientX, e.clientY); img.classList.add('zoom'); visor.classList.add('con-zoom');
+    $('#visAyuda').style.opacity = 0;
+  });
+  vPista.addEventListener('pointermove', e => { const img = $('img.zoom', vPista); if (img) origen(img, e.clientX, e.clientY); });
+  vPista.addEventListener('scroll', sacarZoom, { passive: true });
   addEventListener('keydown', e => { if (visor.hidden) return; if (e.key === 'Escape') cerrarVisor(); if (e.key === 'ArrowRight') vIr(vIdx() + 1); if (e.key === 'ArrowLeft') vIr(vIdx() - 1); });
   $('#calPrev').addEventListener('click', () => { st.mes = new Date(st.mes.getFullYear(), st.mes.getMonth() - 1, 1); pintar(); });
   $('#calNext').addEventListener('click', () => { st.mes = new Date(st.mes.getFullYear(), st.mes.getMonth() + 1, 1); pintar(); });
