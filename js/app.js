@@ -397,7 +397,8 @@
     const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
     sc.onload = () => {
       const casa = [-34.9038815, -54.8297079], playa = [-34.9074598, -54.8289124];
-      const m = L.map('mapa', { center: [-34.9055, -54.8294], zoom: 16, scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, attributionControl: true });
+      const m = L.map('mapa', { center: [-34.9055, -54.8294], zoom: 16, scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, attributionControl: false });
+      L.control.attribution({ position: innerWidth < 900 ? 'topright' : 'bottomleft' }).addTo(m);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(m).on('load', () => cajaMapa.classList.add('listo'));
       L.marker(casa, { icon: L.divIcon({ className: '', html: '<div class="pin-cb"><span class="pin-etq">casa bikini</span><svg aria-hidden="true"><use href="#flor"/></svg><i></i></div>', iconSize: [64, 78], iconAnchor: [32, 72] }), title: 'Casa Bikini', keyboard: false }).addTo(m);
       L.marker(playa, { icon: L.divIcon({ className: '', html: '<span class="pin-playa">Playa Bikini · 5 min</span>', iconSize: [0, 0], iconAnchor: [0, 0] }), keyboard: false }).addTo(m);
