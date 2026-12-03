@@ -31,7 +31,7 @@
 <link rel="preload" href="fonts/baumans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="kit/kit.css?v=1" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/estilo.css?v=7">
+<link rel="stylesheet" href="css/estilo.css?v=8">
 </head>
 <body>
 
@@ -151,7 +151,7 @@
 
 <!-- visor de fotos a pantalla completa -->
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Fotos de la habitación" hidden>
-  <div class="vis-top"><p class="vis-tit" id="visTit">N8 · Doble</p><p class="vis-cont" id="visCont">1 / 5</p><button class="vis-x" id="visX" aria-label="Cerrar">×</button></div>
+  <div class="vis-top"><p class="vis-tit" id="visTit">Fotos</p><p class="vis-cont" id="visCont">1 / 5</p><button class="vis-x" id="visX" aria-label="Cerrar">×</button></div>
   <div class="vis-pista" id="visPista"></div>
   <button class="vis-nav vis-prev" id="visPrev" aria-label="Foto anterior">‹</button>
   <button class="vis-nav vis-next" id="visNext" aria-label="Foto siguiente">›</button>
@@ -191,6 +191,37 @@
   </div>
 </section>
 
+<!-- GALERÍA DE LA CASA -->
+<section class="galeria" id="galeria" aria-labelledby="gal-t">
+  <header class="sec-cab brisa-in">
+    <p class="kicker">La casa</p>
+    <h2 id="gal-t">la casa, por lugares</h2>
+  </header>
+  <div class="gal-chips brisa-in" role="tablist" aria-label="Lugares de la casa" id="galChips"></div>
+  <div class="mosaico brisa-in" id="mosaico" aria-live="polite"></div>
+</section>
+
+<!-- CÓMO LLEGAR -->
+<section class="llegar" id="llegar" aria-labelledby="llegar-t">
+  <div class="llegar-mapa brisa-in" role="region" aria-label="Mapa: Casa Bikini en Manantiales, a cinco minutos de Playa Bikini">
+    <div class="mapa-lienzo" id="mapa"></div>
+    <span class="mapa-carga" aria-hidden="true"></span>
+  </div>
+  <div class="llegar-txt brisa-in">
+    <p class="kicker">Cómo llegar</p>
+    <h2 id="llegar-t">en manantiales, a cinco minutos de playa bikini</h2>
+    <dl class="llegar-datos">
+      <div><dt>Dirección</dt><dd>Montevideo esq. San Carlos, Manantiales, Maldonado, Uruguay</dd></div>
+      <div><dt>Check-in</dt><dd>desde las 15:00 hs</dd></div>
+      <div><dt>Check-out</dt><dd>hasta las 11:00 hs</dd></div>
+      <div><dt>Desayuno</dt><dd>de 8:00 a 11:00 hs</dd></div>
+    </dl>
+    <div class="llegar-acc">
+      <a class="btn-placa" href="https://wa.me/59891712126?text=%C2%A1Hola%20Casa%20Bikini!%20Quer%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#flor"/></svg><span>Escribir por WhatsApp</span></a>
+      <a class="link-brisa" href="https://www.google.com/maps/search/?api=1&amp;query=-34.9038815%2C-54.8297079" target="_blank" rel="noopener">Abrir en Google Maps</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="pie">
@@ -202,6 +233,6 @@
 
 <a class="flota" id="flota" href="#noches"><svg aria-hidden="true"><use href="#flor"/></svg><span>Tus noches</span></a>
 
-<script src="js/app.js?v=7" defer></script>
+<script src="js/app.js?v=8" defer></script>
 </body>
 </html>

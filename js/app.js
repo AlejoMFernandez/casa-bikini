@@ -70,16 +70,19 @@
   /* ---------- marca fija + flotante ---------- */
   const heroAct = () => $(`.hero-${html.dataset.hero}`);
   const marca = $('.marca-fija'), flota = $('#flota'), noches = $('#noches');
-  let nochesVis = false, caminoVis = false, habsVis = false;
+  let nochesVis = false, caminoVis = false, habsVis = false, llegarVis = false;
   new IntersectionObserver(es => es.forEach(e => { nochesVis = e.isIntersecting; actFijos(); }), { threshold: .05 }).observe(noches);
   new IntersectionObserver(es => es.forEach(e => { caminoVis = e.isIntersecting; actFijos(); }), { threshold: 0 }).observe($('#escena'));
   new IntersectionObserver(es => es.forEach(e => { habsVis = e.isIntersecting; actFijos(); }), { threshold: 0 }).observe($('#hcards'));
+  const vistos = new Set();
+  const ioF = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)); llegarVis = vistos.size > 0; actFijos(); }, { threshold: 0 });
+  ioF.observe($('#llegar')); ioF.observe($('#mosaico'));
   let ultY = scrollY;
   const actFijos = () => {
     const pasado = heroAct().getBoundingClientRect().bottom < 80;
     marca.classList.toggle('ver', pasado);
     const y = scrollY; marca.classList.toggle('baja', y > ultY + 4 && y > 200); if (Math.abs(y - ultY) > 4) ultY = y;
-    flota.classList.toggle('ver', pasado && !nochesVis && !caminoVis && !habsVis);
+    flota.classList.toggle('ver', pasado && !nochesVis && !caminoVis && !habsVis && !llegarVis);
   };
   addEventListener('scroll', () => requestAnimationFrame(actFijos), { passive: true });
 
@@ -327,22 +330,24 @@
   // visor
   const visor = $('#visor'), vPista = $('#visPista');
   let vHab = null, scrollGuardado = 0, ultimoFoco = null;
-  function abrirVisor(id, i) {
-    const h = HABS.find(x => x.id === id); vHab = id; ultimoFoco = document.activeElement;
-    $('#visTit').textContent = h.nom;
-    vPista.innerHTML = FOTOS[id].map((f, k) => `<figure><img src="${f}" alt="${h.nom}, foto ${k + 1}" width="640" height="800" decoding="async"></figure>`).join('');
-    $('#visFechas').dataset.fechas = id;
+  let vLista = [];
+  function abrirFotos(titulo, lista, i, hab) {
+    vLista = lista; vHab = hab || null; ultimoFoco = document.activeElement;
+    $('#visTit').textContent = titulo;
+    vPista.innerHTML = lista.map((f, k) => `<figure><img src="${f}" alt="${titulo}, foto ${k + 1}" decoding="async"></figure>`).join('');
+    const vf = $('#visFechas'); vf.hidden = !hab; if (hab) vf.dataset.fechas = hab;
     scrollGuardado = scrollY; document.body.style.cssText = `position:fixed;top:-${scrollGuardado}px;left:0;right:0;overflow:hidden`;
     visor.hidden = false; flota.classList.remove('ver'); $('#visAyuda').style.opacity = 1;
     requestAnimationFrame(() => { vPista.scrollLeft = i * vPista.clientWidth; contV(); $('#visX').focus(); });
   }
+  function abrirVisor(id, i) { const h = HABS.find(x => x.id === id); abrirFotos(h.nom, FOTOS[id], i, id); }
   function cerrarVisor() {
     if (visor.hidden) return; sacarZoom(); visor.hidden = true; document.body.style.cssText = ''; scrollTo(0, scrollGuardado); vPista.innerHTML = ''; ultimoFoco?.focus?.({ preventScroll: true });
   }
   const vIdx = () => Math.round(vPista.scrollLeft / vPista.clientWidth);
-  const contV = () => { if (vHab) $('#visCont').textContent = `${vIdx() + 1} / ${FOTOS[vHab].length}`; };
+  const contV = () => { if (vLista.length) $('#visCont').textContent = `${vIdx() + 1} / ${vLista.length}`; };
   vPista.addEventListener('scroll', () => requestAnimationFrame(contV), { passive: true });
-  const vIr = k => { sacarZoom(); vPista.scrollTo({ left: Math.max(0, Math.min(FOTOS[vHab].length - 1, k)) * vPista.clientWidth, behavior: 'smooth' }); };
+  const vIr = k => { sacarZoom(); vPista.scrollTo({ left: Math.max(0, Math.min(vLista.length - 1, k)) * vPista.clientWidth, behavior: 'smooth' }); };
   $('#visPrev').addEventListener('click', () => vIr(vIdx() - 1));
   $('#visNext').addEventListener('click', () => vIr(vIdx() + 1));
   $('#visX').addEventListener('click', cerrarVisor);
@@ -363,6 +368,46 @@
   vPista.addEventListener('pointermove', e => { const img = $('img.zoom', vPista); if (img) origen(img, e.clientX, e.clientY); });
   vPista.addEventListener('scroll', sacarZoom, { passive: true });
   addEventListener('keydown', e => { if (visor.hidden) return; if (e.key === 'Escape') cerrarVisor(); if (e.key === 'ArrowRight') vIr(vIdx() + 1); if (e.key === 'ArrowLeft') vIr(vIdx() - 1); });
+
+  /* ---------- GALERÍA por lugares ---------- */
+  const GAL = {"pileta": ["img/gal/pileta-1.webp", "img/gal/pileta-2.webp", "img/gal/pileta-3.webp", "img/gal/pileta-4.webp", "img/gal/pileta-5.webp"], "desayuno": ["img/gal/desayuno-1.webp", "img/gal/desayuno-2.webp", "img/gal/desayuno-3.webp", "img/gal/desayuno-4.webp"], "living": ["img/gal/living-1.webp", "img/gal/living-2.webp", "img/gal/living-3.webp", "img/gal/living-4.webp", "img/gal/living-5.webp", "img/gal/living-6.webp"], "detalles": ["img/gal/detalles-1.webp", "img/gal/detalles-2.webp", "img/gal/detalles-3.webp", "img/gal/detalles-4.webp"], "manantiales": ["img/gal/manantiales-1.webp", "img/gal/manantiales-2.webp", "img/gal/manantiales-3.webp", "img/gal/manantiales-4.webp", "img/gal/manantiales-5.webp", "img/gal/manantiales-6.webp"]};
+  const LUGARES = [['pileta', 'Pileta y jardín'], ['desayuno', 'Desayuno'], ['living', 'El living'], ['detalles', 'Detalles'], ['manantiales', 'Manantiales']];
+  const chipsG = $('#galChips'), mos = $('#mosaico');
+  let lugar = 'pileta';
+  chipsG.innerHTML = LUGARES.map(([k, n]) => `<button class="gal-chip" type="button" role="tab" data-lugar="${k}" aria-selected="${k === lugar}">${n} <small>${GAL[k].length}</small></button>`).join('');
+  const pintarMos = () => {
+    const fs = GAL[lugar], nom = LUGARES.find(l => l[0] === lugar)[1];
+    const vis = innerWidth < 768 ? fs : fs.slice(0, 5);
+    mos.innerHTML = vis.map((f, i) => `<button class="mo-item" type="button" data-i="${i}" aria-label="Ver ${nom}, foto ${i + 1} de ${fs.length}"><img src="${f}" alt="" loading="lazy" decoding="async">${innerWidth >= 768 && i === 4 && fs.length > 5 ? `<span class="mo-mas">+${fs.length - 5} fotos</span>` : ''}</button>`).join('');
+    $$('.mo-item', mos).forEach(b => listaImg($('img', b), () => b.classList.add('cargo')));
+  };
+  chipsG.addEventListener('click', e => {
+    const c = e.target.closest('.gal-chip'); if (!c || c.dataset.lugar === lugar) return;
+    lugar = c.dataset.lugar; $$('.gal-chip', chipsG).forEach(x => x.setAttribute('aria-selected', x === c));
+    mos.classList.add('cambia'); setTimeout(() => { pintarMos(); requestAnimationFrame(() => mos.classList.remove('cambia')); }, 230);
+  });
+  mos.addEventListener('click', e => { const b = e.target.closest('.mo-item'); if (!b) return; abrirFotos(LUGARES.find(l => l[0] === lugar)[1], GAL[lugar], +b.dataset.i, null); });
+  pintarMos();
+  let anchoG = innerWidth >= 768; addEventListener('resize', () => { const a = innerWidth >= 768; if (a !== anchoG) { anchoG = a; pintarMos(); } });
+
+  /* ---------- MAPA: Leaflet con la flor anclada a la casa ---------- */
+  const cajaMapa = $('.llegar-mapa');
+  const ponerMapa = () => {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(l);
+    const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    sc.onload = () => {
+      const casa = [-34.9038815, -54.8297079], playa = [-34.9074598, -54.8289124];
+      const m = L.map('mapa', { center: [-34.9055, -54.8294], zoom: 16, scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, attributionControl: true });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(m).on('load', () => cajaMapa.classList.add('listo'));
+      L.marker(casa, { icon: L.divIcon({ className: '', html: '<div class="pin-cb"><span class="pin-etq">casa bikini</span><svg aria-hidden="true"><use href="#flor"/></svg><i></i></div>', iconSize: [64, 78], iconAnchor: [32, 72] }), title: 'Casa Bikini', keyboard: false }).addTo(m);
+      L.marker(playa, { icon: L.divIcon({ className: '', html: '<span class="pin-playa">Playa Bikini · 5 min</span>', iconSize: [0, 0], iconAnchor: [0, 0] }), keyboard: false }).addTo(m);
+      L.polyline([casa, playa], { color: '#93432A', weight: 3, dashArray: '2 8', lineCap: 'round', opacity: .8 }).addTo(m);
+      m.fitBounds(L.latLngBounds([casa, playa]).pad(innerWidth < 768 ? .55 : .7));
+    };
+    sc.onerror = () => cajaMapa.classList.add('listo');
+    document.head.appendChild(sc);
+  };
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); ponerMapa(); } }), { rootMargin: '700px 0px' }).observe(cajaMapa);
   $('#calPrev').addEventListener('click', () => { st.mes = new Date(st.mes.getFullYear(), st.mes.getMonth() - 1, 1); pintar(); });
   $('#calNext').addEventListener('click', () => { st.mes = new Date(st.mes.getFullYear(), st.mes.getMonth() + 1, 1); pintar(); });
   pintar();
